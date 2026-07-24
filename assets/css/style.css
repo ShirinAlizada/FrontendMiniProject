@@ -1,0 +1,99 @@
+:root {
+  --exxen-bg: #0A0A0A;
+  --exxen-yellow: #F4C500;
+  --exxen-yellow-hover: #D9AF00;
+  --exxen-text: #FFFFFF;
+  --exxen-text-muted: #C9C9C9;
+  --exxen-overlay: rgba(0,0,0,0.55);
+  --exxen-border: #2A2A2A;
+  --exxen-dot: rgba(255,255,255,0.4);
+  --exxen-dot-active: #FFFFFF;
+}
+
+.exxen-carousel {
+  background: var(--exxen-bg);
+}
+
+.exxen-carousel .carousel-item img {
+  height: 620px;
+  object-fit: cover;
+}
+
+/* şəklin üstünə qara gradient (Exxen-deki kimi altdan qaralma) */
+.exxen-carousel .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,1) 10%, rgba(10,10,10,0.1) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+.exxen-carousel .carousel-caption {
+  position: absolute;
+  bottom: 60px;
+  left: 60px;
+  right: auto;
+  text-align: left;
+  padding: 0;
+  max-width: 500px;
+  z-index: 2;
+}
+
+.ex-title {
+  font-weight: 700;
+  font-size: 42px;
+  color: var(--exxen-text);
+  margin-bottom: 10px;
+}
+
+.ex-meta {
+  color: var(--exxen-text-muted);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.ex-btn {
+  background: var(--exxen-yellow);
+  color: #000;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 6px;
+  border: none;
+}
+
+.ex-btn:hover {
+  background: var(--exxen-yellow-hover);
+  color: #000;
+}
+
+/* Ox düymələri */
+.exxen-carousel .carousel-control-prev,
+.exxen-carousel .carousel-control-next {
+  width: 6%;
+}
+
+.exxen-carousel .carousel-control-prev-icon,
+.exxen-carousel .carousel-control-next-icon {
+  background-color: rgba(0,0,0,0.4);
+  border-radius: 50%;
+  padding: 20px;
+  background-size: 40%;
+}
+
+/* Aşağıdaki nöqtələr (indicators) */
+.ex-dots {
+  bottom: 20px;
+}
+
+.ex-dots button {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50%;
+  background-color: var(--exxen-dot) !important;
+  border: none !important;
+  margin: 0 4px !important;
+}
+
+.ex-dots button.active {
+  background-color: var(--exxen-dot-active) !important;
+}
