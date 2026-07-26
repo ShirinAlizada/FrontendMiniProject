@@ -34,7 +34,7 @@ function createMovieCard(show) {
   });
 
   const posterWrap = document.createElement("div");
-  posterWrap.className = "position-relative";
+  posterWrap.className = "position-relative movie-card__poster-wrap";
 
   const poster = document.createElement("img");
   poster.className = "card-img-top movie-card__poster";
@@ -48,22 +48,54 @@ function createMovieCard(show) {
   posterWrap.appendChild(poster);
   posterWrap.appendChild(rating);
 
-  const body = document.createElement("div");
-  body.className = "card-body";
+  // --- Hover-da acilan panel ---
+  const hoverPanel = document.createElement("div");
+  hoverPanel.className = "movie-card__hover-panel";
 
-  const title = document.createElement("h3");
-  title.className = "card-title movie-card__title";
-  title.textContent = show.name;
+  const controls = document.createElement("div");
+  controls.className = "hover-controls";
 
-  const genre = document.createElement("p");
-  genre.className = "card-text movie-card__genre mb-0";
-  genre.textContent = show.genres && show.genres.length ? show.genres.slice(0, 2).join(" / ") : "Janr yoxdur";
+  const playBtn = document.createElement("button");
+  playBtn.className = "hover-btn hover-btn--play";
+  playBtn.textContent = "▶";
+  playBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    window.location.href = `details.html?id=${show.id}`;
+  });
 
-  body.appendChild(title);
-  body.appendChild(genre);
+  const infoBtn = document.createElement("button");
+  infoBtn.className = "hover-btn hover-btn--info";
+  infoBtn.textContent = "i";
+  infoBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    window.location.href = `details.html?id=${show.id}`;
+  });
+
+  controls.appendChild(playBtn);
+  controls.appendChild(infoBtn);
+
+  const hoverTitle = document.createElement("h3");
+  hoverTitle.className = "hover-title";
+  hoverTitle.textContent = show.name;
+
+  const hoverMeta = document.createElement("p");
+  hoverMeta.className = "hover-meta";
+  const year = show.premiered ? show.premiered.slice(0, 4) : "";
+  const genre = show.genres && show.genres.length ? show.genres[0] : "";
+  const runtime = show.runtime ? `${show.runtime} dəq` : "";
+  hoverMeta.textContent = [year, genre, runtime].filter(Boolean).join(" • ");
+
+  const hoverDesc = document.createElement("p");
+  hoverDesc.className = "hover-desc";
+  hoverDesc.textContent = stripHtml(show.summary);
+
+  hoverPanel.appendChild(controls);
+  hoverPanel.appendChild(hoverTitle);
+  hoverPanel.appendChild(hoverMeta);
+  hoverPanel.appendChild(hoverDesc);
 
   card.appendChild(posterWrap);
-  card.appendChild(body);
+  card.appendChild(hoverPanel);
   col.appendChild(card);
 
   return col;
