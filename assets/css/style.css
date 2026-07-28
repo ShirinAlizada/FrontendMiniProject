@@ -45,6 +45,60 @@ a { text-decoration: none; color: inherit; }
 .search-box input { background: var(--bg-card); color: var(--bs-body-color); border-color: var(--bs-border-color); width: 200px; }
 .search-box input::placeholder { color: #9CA3AF; }
 
+/* --- Nav linkleri --- */
+.navbar-nav .nav-link {
+  color: #C9C9C9;
+  font-weight: 500;
+  padding: 8px 14px;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: var(--bs-danger);
+}
+.navbar-nav .nav-link.active {
+  color: #fff;
+  font-weight: 700;
+}
+.navbar-nav .nav-link.disabled { color: #4A4A4A; }
+
+/* --- Hamburger duymesi --- */
+.navbar-toggler {
+  border-color: var(--bs-border-color);
+}
+.navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(230,57,70,0.35); }
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(230, 57, 70, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* --- Dropdown menyu --- */
+.dropdown-menu {
+  background: var(--bg-card);
+  border: 1px solid var(--bs-border-color);
+  padding: 8px 0;
+}
+.dropdown-item {
+  color: #C9C9C9;
+  font-size: 14px;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: rgba(230,57,70,0.15);
+  color: #fff;
+}
+.dropdown-divider { border-color: var(--bs-border-color); }
+
+/* --- Mobil-de collapse acilanda --- */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: #0A0A0A;
+    border-top: 1px solid var(--bs-border-color);
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .search-box { margin-top: 12px; }
+  .search-box input { width: 100%; }
+}
+
 /* ---------- SECTION TITLE (imza detali) ---------- */
 .section-title {
   font-family: var(--font-display);
@@ -256,22 +310,34 @@ a { text-decoration: none; color: inherit; }
 .footer-links a:hover { color: var(--bs-danger); }
 
 /* --- Sosial ikonlar --- */
-.social-icons { display: flex; gap: 12px; }
-.social-icons a {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--bg-card);
-  border: 1px solid var(--bs-border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 15px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
 }
-.social-icons a:hover { background: var(--bs-danger); border-color: var(--bs-danger); }
 
+.social-icons a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    background: transparent;
+    transition: .3s;
+}
+
+.social-icons a:hover {
+    color: #E63946;
+    border-color: #E63946;
+}
+
+.social-icons i {
+    line-height: 1;
+}
 /* --- Alt hisse (copyright) --- */
 .footer-bottom {
   border-top: 1px solid var(--bs-border-color);

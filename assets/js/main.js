@@ -320,7 +320,7 @@ async function initDetailsPage() {
     const show = await showRes.json();
     const episodes = await episodesRes.json();
 
-    document.title = `${show.name} | StreamX`;
+    document.title = `${show.name} | PrototypeFilm`;
 
     container.innerHTML = "";
 

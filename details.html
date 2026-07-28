@@ -3,19 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Detallar | StreamX</title>
+  <title>Detallar | PrototypeFilm</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-   <!-- HEADER -->
-  <nav class="navbar navbar-dark sticky-top">
+  <!-- HEADER -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
-      <a class="navbar-brand logo" href="index.html">Stream<span>X</span></a>
-      <div class="d-flex search-box">
-        <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Axtar...">
-        <button id="searchBtn" class="btn btn-sm btn-danger ms-2">🔍</button>
+      <a class="navbar-brand logo" href="index.html">Prototype<span>Film</span></a>
+ 
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+ 
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Ana Səhifə</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Filmlər</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Serialar</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Janrlar
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Komediya</a></li>
+              <li><a class="dropdown-item" href="#">Dram</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Qorxu</a></li>
+            </ul>
+          </li>
+        </ul>
+ 
+        <div class="d-flex search-box">
+          <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Axtar...">
+          <button id="searchBtn" class="btn btn-sm btn-danger ms-2">🔍</button>
+        </div>
       </div>
     </div>
   </nav>
@@ -91,11 +121,10 @@
       </div>
  
       <div class="footer-bottom text-center py-3">
-        <p class="mb-0">&copy; 2026 StreamX. Bütün hüquqlar qorunur.</p>
+        <p class="mb-0">&copy; 2026 PrototypeFilm. Bütün hüquqlar qorunur.</p>
       </div>
     </div>
   </footer>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
 </body>
